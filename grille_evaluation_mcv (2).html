@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grille d'Évaluation – Bac Pro MCV</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ===== BASE ===== */
+:root {
+  --bleu: #0f2040; --bleu-med: #1d4080; --bleu-vif: #2563b0; --bleu-c: #dbeafe; --bleu-p: #eff6ff;
+  --vert-f: #0d3320; --vert-med: #1a5c38; --vert-vif: #22863a; --vert-c: #d1fae5; --vert-p: #f0fdf4;
+  --bord: #3b0a1f; --bord-med: #6b1535; --bord-vif: #9d1f4f; --bord-c: #fce7ef; --bord-p: #fff5f8;
+  --gris-50:#f8fafc; --gris-100:#f1f5f9; --gris-200:#e2e8f0; --gris-400:#94a3b8; --gris-600:#475569; --gris-800:#1e293b;
+  --blanc:#fff;
+  /* niveaux */
+  --ne: #94a3b8; --ne-bg: #f1f5f9;
+  --mi: #ef4444; --mi-bg: #fee2e2;
+  --mf: #f97316; --mf-bg: #ffedd5;
+  --ms: #3b82f6; --ms-bg: #dbeafe;
+  --tbm: #16a34a; --tbm-bg: #dcfce7;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--gris-50);color:var(--gris-800);font-size:14px;line-height:1.6}
+
+/* ===== HEADER ===== */
+header{background:linear-gradient(135deg,#060f1e 0%,#0f2040 60%,#1d4080 100%);color:#fff;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.header-left h1{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.header-left p{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:3px}
+.htag{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border-radius:20px;margin-bottom:6px;color:#fff}
+
+.btn-pdf {
+  display:flex;align-items:center;gap:8px;
+  background:#fff;color:var(--bleu);
+  font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;
+  border:none;border-radius:8px;padding:10px 18px;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.btn-pdf:hover{background:var(--bleu-c);transform:translateY(-1px)}
+.btn-pdf svg{width:16px;height:16px;flex-shrink:0}
+
+/* ===== LAYOUT ===== */
+.page-wrap{max-width:960px;margin:0 auto;padding:28px 24px}
+
+/* ===== FICHE IDENTITÉ ===== */
+.id-card{background:var(--blanc);border-radius:12px;border:1px solid var(--gris-200);padding:24px 28px;margin-bottom:28px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.id-card h2{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris-400);margin-bottom:16px}
+.id-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:640px){.id-fields{grid-template-columns:1fr}}
+.id-field label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-400);margin-bottom:5px}
+.id-field input{width:100%;border:1.5px solid var(--gris-200);border-radius:7px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--gris-800);background:var(--gris-50);transition:border .15s}
+.id-field input:focus{outline:none;border-color:var(--bleu-vif);background:#fff}
+
+/* ===== LÉGENDE ===== */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.leg-item{display:flex;align-items:center;gap:6px;background:var(--blanc);border:1px solid var(--gris-200);border-radius:20px;padding:5px 12px;font-size:.75rem;font-weight:600}
+.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.leg-dot.ne{background:var(--ne)}.leg-dot.mi{background:var(--mi)}.leg-dot.mf{background:var(--mf)}.leg-dot.ms{background:var(--ms)}.leg-dot.tbm{background:var(--tbm)}
+
+/* ===== GROUPE HEADER ===== */
+.group-section{margin-bottom:32px}
+.group-title{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 20px;border-radius:10px;
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:800;
+  color:#fff;margin-bottom:14px;
+}
+.group-title.g1{background:linear-gradient(135deg,#0a1628,#1d4080)}
+.group-title.g2{background:linear-gradient(135deg,#061a10,#1a5c38)}
+.group-title.g3{background:linear-gradient(135deg,#1e0510,#6b1535)}
+.g-num{width:30px;height:30px;background:rgba(255,255,255,.18);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;flex-shrink:0}
+
+/* ===== BLOC DE COMPÉTENCES ===== */
+.bloc-section{margin-bottom:20px}
+.bloc-title{
+  font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;
+  padding:9px 16px;border-radius:8px;margin-bottom:2px;
+  display:flex;align-items:center;gap:8px;
+}
+.bloc-title.b1{background:var(--bleu-p);color:var(--bleu-med);border-left:3px solid var(--bleu-vif)}
+.bloc-title.b2{background:var(--vert-p);color:var(--vert-med);border-left:3px solid var(--vert-vif)}
+.bloc-title.b3{background:var(--bord-p);color:var(--bord-med);border-left:3px solid var(--bord-vif)}
+.bloc-badge{font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:4px;flex-shrink:0}
+.b1 .bloc-badge{background:var(--bleu-vif);color:#fff}
+.b2 .bloc-badge{background:var(--vert-vif);color:#fff}
+.b3 .bloc-badge{background:var(--bord-vif);color:#fff}
+
+/* ===== TABLEAU ÉVAL ===== */
+.eval-table{width:100%;border-collapse:collapse;background:var(--blanc);border-radius:10px;overflow:hidden;border:1px solid var(--gris-200);box-shadow:0 1px 8px rgba(0,0,0,.06);margin-bottom:4px}
+.eval-table thead tr{background:var(--gris-100)}
+.eval-table th{padding:9px 12px;font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gris-600);text-align:left;border-bottom:1px solid var(--gris-200)}
+.eval-table th.th-level{text-align:center;width:70px}
+.eval-table th.th-obs{width:180px}
+
+.eval-table tbody tr{border-bottom:1px solid var(--gris-200);transition:background .1s}
+.eval-table tbody tr:last-child{border-bottom:none}
+.eval-table tbody tr:hover{background:var(--gris-50)}
+.eval-table td{padding:10px 12px;vertical-align:middle}
+.comp-text{font-size:.8rem;color:var(--gris-800);line-height:1.4}
+.comp-num{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;color:var(--gris-400);margin-right:6px}
+
+/* Niveau radio buttons */
+.level-cell{text-align:center}
+.level-radios{display:flex;justify-content:center;gap:3px}
+.lvl-btn{
+  width:38px;height:28px;
+  border-radius:5px;border:1.5px solid var(--gris-200);
+  background:var(--gris-50);
+  font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;
+  cursor:pointer;transition:all .15s;color:var(--gris-600);
+  display:flex;align-items:center;justify-content:center;
+}
+.lvl-btn:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.lvl-btn.ne.sel{background:var(--ne-bg);border-color:var(--ne);color:var(--ne)}
+.lvl-btn.mi.sel{background:var(--mi-bg);border-color:var(--mi);color:var(--mi)}
+.lvl-btn.mf.sel{background:var(--mf-bg);border-color:var(--mf);color:var(--mf)}
+.lvl-btn.ms.sel{background:var(--ms-bg);border-color:var(--ms);color:var(--ms)}
+.lvl-btn.tbm.sel{background:var(--tbm-bg);border-color:var(--tbm);color:var(--tbm)}
+
+.obs-input{
+  width:100%;border:1.5px solid var(--gris-200);border-radius:5px;
+  padding:5px 8px;font-family:'DM Sans',sans-serif;font-size:.75rem;
+  color:var(--gris-800);background:transparent;resize:none;
+  transition:border .15s;min-height:30px;
+}
+.obs-input:focus{outline:none;border-color:var(--bleu-vif);background:#fff}
+
+/* ===== ANALYSE GRAPHIQUE ===== */
+.analyse-section{background:var(--blanc);border-radius:12px;border:1px solid var(--gris-200);box-shadow:0 2px 12px rgba(0,0,0,.07);padding:24px 28px;margin-bottom:28px}
+.analyse-section h2{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--gris-800);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.charts-grid{grid-template-columns:1fr}}
+.chart-wrap{text-align:center}
+.chart-wrap h3{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gris-600);margin-bottom:10px}
+.chart-wrap canvas{max-width:100%;border-radius:8px}
+
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+@media(max-width:640px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
+.stat-card{border-radius:8px;padding:12px;text-align:center;border:1px solid var(--gris-200)}
+.stat-card .stat-num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800}
+.stat-card .stat-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px;color:var(--gris-600)}
+.stat-card.ne{background:var(--ne-bg)}.stat-card.ne .stat-num{color:var(--ne)}
+.stat-card.mi{background:var(--mi-bg)}.stat-card.mi .stat-num{color:var(--mi)}
+.stat-card.mf{background:var(--mf-bg)}.stat-card.mf .stat-num{color:var(--mf)}
+.stat-card.ms{background:var(--ms-bg)}.stat-card.ms .stat-num{color:var(--ms)}
+.stat-card.tbm{background:var(--tbm-bg)}.stat-card.tbm .stat-num{color:var(--tbm)}
+
+.global-score{background:linear-gradient(135deg,#0a1628,#1d4080);color:#fff;border-radius:10px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.score-label{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.score-val{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800}
+.score-bar-wrap{flex:1;margin:0 20px;height:10px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden}
+.score-bar{height:100%;border-radius:5px;background:linear-gradient(90deg,#4ade80,#22d3ee);transition:width .6s ease}
+
+/* ===== TOGGLE OPTION A/B ===== */
+.option-toggle{display:flex;gap:8px;flex-wrap:wrap}
+.opt-toggle-btn{
+  display:flex;align-items:center;gap:9px;
+  background:var(--gris-100);border:2px solid var(--gris-200);
+  border-radius:9px;padding:9px 16px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--gris-600);
+  transition:all .2s;text-align:left;
+}
+.opt-toggle-btn:hover{border-color:var(--gris-400)}
+.opt-toggle-btn.active.opta{background:#fff7ed;border-color:#ea580c;color:#9a3412}
+.opt-toggle-btn.active.optb{background:#fdf4ff;border-color:#9333ea;color:#6b21a8}
+.opt-letter{
+  width:28px;height:28px;border-radius:6px;
+  font-family:'Syne',sans-serif;font-size:.85rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--gris-200);color:var(--gris-600);flex-shrink:0;transition:all .2s;
+}
+.opt-toggle-btn.active.opta .opt-letter{background:#ea580c;color:#fff}
+.opt-toggle-btn.active.optb .opt-letter{background:#9333ea;color:#fff}
+
+/* Bloc 4A — Orange */
+.g4a { --p4:#7c2d12; --p4med:#c2410c; --p4vif:#ea580c; --p4c:#ffedd5; --p4pale:#fff7ed; --h4a:#431407; --h4b:#c2410c; }
+/* Bloc 4B — Violet */
+.g4b { --p4:#3b0764; --p4med:#7e22ce; --p4vif:#9333ea; --p4c:#f3e8ff; --p4pale:#fdf4ff; --h4a:#1e0330; --h4b:#7e22ce; }
+
+.group-title.g4a{background:linear-gradient(135deg,#431407,#c2410c)}
+.group-title.g4b{background:linear-gradient(135deg,#1e0330,#7e22ce)}
+.bloc-title.b4a{background:#fff7ed;color:#9a3412;border-left:3px solid #ea580c}
+.bloc-title.b4a .bloc-badge{background:#ea580c;color:#fff}
+.bloc-title.b4b{background:#fdf4ff;color:#6b21a8;border-left:3px solid #9333ea}
+.bloc-title.b4b .bloc-badge{background:#9333ea;color:#fff}
+
+/* Masquer/afficher selon option */
+.bloc-4a, .bloc-4b{display:none}
+.show-4a .bloc-4a{display:block}
+.show-4b .bloc-4b{display:block}
+.page-wrap.show-4a .bloc-4a{display:block}
+.page-wrap.show-4b .bloc-4b{display:block}
+
+/* Badge option dans le header */
+.option-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:20px;
+  font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.option-badge.opta{background:#ea580c;color:#fff}
+.option-badge.optb{background:#9333ea;color:#fff}
+@media print {
+  body{background:#fff;font-size:11px}
+  header{background:#0f2040!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 20px}
+  .btn-pdf,.no-print{display:none!important}
+  .page-wrap{padding:0;max-width:100%}
+  .group-title{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bloc-title{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .eval-table{break-inside:auto;page-break-inside:auto}
+  .eval-table thead{display:table-header-group}
+  .eval-table tr{break-inside:avoid;page-break-inside:avoid}
+  .group-section{page-break-inside:avoid}
+  .id-card{border:1px solid #ccc;box-shadow:none}
+  .lvl-btn.sel{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .analyse-section{page-break-before:always}
+  .obs-input{border:1px solid #ccc}
+  .charts-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="htag">Bac Pro MCV · Évaluation</div>
+    <h1>Grille d'Évaluation des Compétences</h1>
+    <p>Tronc Commun · Blocs 1, 2 et 3 · 47 compétences</p>
+  </div>
+  <button class="btn-pdf no-print" onclick="exportPDF()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+    Exporter en PDF
+  </button>
+</header>
+
+<div class="page-wrap show-4a" id="page-wrap">
+
+  <!-- IDENTITÉ -->
+  <div class="id-card">
+    <h2>Identification de l'élève</h2>
+    <div class="id-fields">
+      <div class="id-field"><label>Prénom</label><input type="text" id="prenom" placeholder="Prénom de l'élève" oninput="updateHeaders()"></div>
+      <div class="id-field"><label>Nom</label><input type="text" id="nom" placeholder="Nom de l'élève" oninput="updateHeaders()"></div>
+      <div class="id-field"><label>Entreprise de stage / alternance</label><input type="text" id="entreprise" placeholder="Nom de l'entreprise"></div>
+    </div>
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--gris-200);display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-400)">Option choisie</div>
+      <div class="option-toggle">
+        <button id="btn-optA" class="opt-toggle-btn active" onclick="selectOption('A')">
+          <span class="opt-letter">A</span>
+          <span>Animation et Gestion de l'Espace Commercial (AGEC)</span>
+        </button>
+        <button id="btn-optB" class="opt-toggle-btn" onclick="selectOption('B')">
+          <span class="opt-letter">B</span>
+          <span>Prospection et Valorisation de l'Offre Commerciale (PVOC)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÉGENDE -->
+  <div class="legend no-print">
+    <div class="leg-item"><div class="leg-dot ne"></div>NE — Non évaluable</div>
+    <div class="leg-item"><div class="leg-dot mi"></div>MI — Maîtrise insuffisante</div>
+    <div class="leg-item"><div class="leg-dot mf"></div>MF — Maîtrise fragile</div>
+    <div class="leg-item"><div class="leg-dot ms"></div>MS — Maîtrise satisfaisante</div>
+    <div class="leg-item"><div class="leg-dot tbm"></div>TBM — Très bonne maîtrise</div>
+  </div>
+
+  <!-- ======================================================
+       BLOC 1 — CONSEILLER ET VENDRE
+       ====================================================== -->
+  <div class="group-section">
+    <div class="group-title g1"><span class="g-num">1</span>Conseiller et Vendre</div>
+
+    <!-- 1.1 -->
+    <div class="bloc-section">
+      <div class="bloc-title b1"><span class="bloc-badge">1.1</span>Assurer la veille commerciale</div>
+      <table class="eval-table" data-bloc="1.1">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">1.1.1</span>Rechercher, hiérarchiser, exploiter et actualiser en continu les informations sur l'entreprise et son marché</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.1.2</span>Maîtriser la technologie des produits</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.1.3</span>Sélectionner les outils de recherche d'information les plus adaptés</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 1.2 -->
+    <div class="bloc-section">
+      <div class="bloc-title b1"><span class="bloc-badge">1.2</span>Réaliser la vente dans un cadre omni-canal</div>
+      <table class="eval-table" data-bloc="1.2">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">1.2.1</span>Intégrer l'omni-canal dans le processus de vente</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.2</span>Prendre contact avec le client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.3</span>S'adapter au contexte commercial et au comportement du client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.4</span>Découvrir, analyser et identifier le(s) besoin(s), motivation(s) et freins du client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.5</span>Découvrir, analyser et reformuler les besoins du client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.6</span>Présenter l'entreprise et/ou ses produits et/ou ses services</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.7</span>Conseiller le client en proposant la solution adaptée</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.8</span>Argumenter</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.9</span>Réaliser une démonstration le cas échéant</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.10</span>Répondre aux objections du client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.11</span>Proposer les produits et/ou les services associés</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.12</span>Détecter les opportunités de ventes additionnelles et les concrétiser</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.13</span>S'assurer de la disponibilité du produit</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.2.14</span>Formaliser l'accord du client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 1.3 -->
+    <div class="bloc-section">
+      <div class="bloc-title b1"><span class="bloc-badge">1.3</span>Assurer l'exécution de la vente</div>
+      <table class="eval-table" data-bloc="1.3">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">1.3.1</span>Mettre en place les modalités de règlement et de livraison</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.3.2</span>Rassurer le client sur son choix</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">1.3.3</span>Prendre congé</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       BLOC 2 — SUIVRE LES VENTES
+       ====================================================== -->
+  <div class="group-section">
+    <div class="group-title g2"><span class="g-num">2</span>Suivre les Ventes</div>
+
+    <div class="bloc-section">
+      <div class="bloc-title b2"><span class="bloc-badge">2.1</span>Assurer le suivi de la commande du produit et/ou du service</div>
+      <table class="eval-table" data-bloc="2.1">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">2.1.1</span>Suivre l'évolution de la commande et éventuellement du règlement</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.1.2</span>Informer le client des délais et des modalités de mise à disposition</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-title b2"><span class="bloc-badge">2.2</span>Mettre en œuvre le ou les services associés</div>
+      <table class="eval-table" data-bloc="2.2">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">2.2.1</span>Sélectionner le cas échéant le prestataire le plus adapté</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.2.2</span>Collecter et transmettre les informations au service ou aux prestataires concernés</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.2.3</span>Suivre l'exécution du ou des service(s) associé(s) et en rendre compte</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.2.4</span>Effectuer le cas échéant les relances</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-title b2"><span class="bloc-badge">2.3</span>Traiter les retours et les réclamations du client</div>
+      <table class="eval-table" data-bloc="2.3">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">2.3.1</span>Identifier le(s) problème(s) rencontré(s) par le client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.3.2</span>Proposer une solution adaptée en tenant compte des procédures de l'entreprise et de la réglementation</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-title b2"><span class="bloc-badge">2.4</span>S'assurer de la satisfaction du client</div>
+      <table class="eval-table" data-bloc="2.4">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">2.4.1</span>Collecter les informations de satisfaction auprès des clients</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.4.2</span>Mesurer et analyser la satisfaction du client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.4.3</span>Transmettre les informations sur la satisfaction du client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.4.4</span>Exploiter les informations recueillies à des fins d'amélioration</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">2.4.5</span>Proposer des éléments de nature à améliorer la satisfaction client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       BLOC 3 — FIDÉLISER ET DÉVELOPPER
+       ====================================================== -->
+  <div class="group-section">
+    <div class="group-title g3"><span class="g-num">3</span>Fidéliser la Clientèle et Développer la Relation Client</div>
+
+    <div class="bloc-section">
+      <div class="bloc-title b3"><span class="bloc-badge">3.1</span>Traiter et exploiter l'information ou le contact client</div>
+      <table class="eval-table" data-bloc="3.1">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">3.1.1</span>Traiter les messages et/ou les demandes des clients</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.1.2</span>Recueillir, extraire, exploiter, synthétiser les données de sources internes et externes</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.1.3</span>Rendre compte des données appropriées</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.1.4</span>Proposer des actions de fidélisation et/ou de développement de la relation client en adéquation avec les données et l'orientation commerciale</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-title b3"><span class="bloc-badge">3.2</span>Contribuer à des actions de fidélisation de la clientèle et de développement de la relation client</div>
+      <table class="eval-table" data-bloc="3.2">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">3.2.1</span>Sélectionner et mettre en œuvre les outils de fidélisation et/ou de développement de la relation client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.2.2</span>Concourir à la préparation et à l'organisation d'événements et/ou d'opérations de fidélisation/développement de la relation client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.2.3</span>Participer à la mise en œuvre des événements et/ou opérations de fidélisation/développement de la relation client</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.2.4</span>Effectuer des ventes au rebond</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.2.5</span>Réaliser les opérations de suivi post-événement</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.2.6</span>Mobiliser les outils d'internet et les réseaux sociaux</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bloc-section">
+      <div class="bloc-title b3"><span class="bloc-badge">3.3</span>Évaluer les actions de fidélisation et de développement de la relation client</div>
+      <table class="eval-table" data-bloc="3.3">
+        <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-text"><span class="comp-num">3.3.1</span>Enrichir et actualiser le SIC</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.3.2</span>Mesurer et analyser les résultats</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.3.3</span>Rendre compte des actions et des résultats par écrit et/ou à l'oral</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          <tr><td class="comp-text"><span class="comp-num">3.3.4</span>Proposer des axes d'amélioration</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       OPTION A — C4A : ANIMATION ET GESTION DE L'ESPACE COMMERCIAL
+       ====================================================== -->
+  <div class="bloc-4a">
+    <div class="group-section">
+      <div class="group-title g4a"><span class="g-num">4A</span>Animation et Gestion de l'Espace Commercial (AGEC)</div>
+
+      <!-- C4A — Assurer les opérations -->
+      <div class="bloc-section">
+        <div class="bloc-title b4a"><span class="bloc-badge">C4A</span>Assurer les opérations auprès de la centrale d'achats et/ou des fournisseurs indépendants sélectionnés avec la hiérarchie, en tenant compte des contraintes</div>
+        <table class="eval-table" data-bloc="4A.1">
+          <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+          <tbody>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.1</span>Établir les commandes des produits auprès de la centrale d'achats et/ou des fournisseurs indépendants sélectionnés avec la hiérarchie, en tenant compte des contraintes</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.2</span>Préparer les commandes des clients issues de l'omni-canal</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.3</span>Veiller à la gestion rigoureuse des stocks et au réapprovisionnement en tenant compte des règles de sécurité et d'hygiène</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.4</span>Réceptionner, contrôler et stocker les marchandises (quantitatif et qualitatif)</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.5</span>Respecter les règles de valorisation des déchets et réduire le gaspillage</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.6</span>Effectuer les relances et préparer les retours fournisseurs</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.7</span>Étiqueter les produits et les sécuriser</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.8</span>Établir le prix en fonction de variables commerciales données</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.9</span>Enrichir et exploiter le système d'information commercial</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.10</span>Comparer les résultats aux objectifs fixés et proposer des actions correctives</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.11</span>Participer aux opérations d'inventaire</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.12</span>Identifier les invendus</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.13</span>Lutter contre la démarque</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.1.14</span>Gérer les retours et les changes des clients</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- C4A — Rendre l'UC attractive -->
+      <div class="bloc-section">
+        <div class="bloc-title b4a"><span class="bloc-badge">C4A</span>Rendre l'unité commerciale attractive et fonctionnelle</div>
+        <table class="eval-table" data-bloc="4A.2">
+          <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+          <tbody>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.1</span>S'assurer de la disponibilité et de la qualité des produits</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.2</span>Implanter les produits selon une logique commerciale et/ou d'entreprise</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.3</span>Vérifier l'étiquetage, le balisage et la mise en valeur des produits</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.4</span>S'assurer de la bonne tenue et de la propreté du rayon des produits</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.5</span>Accueillir, informer et orienter le client dans l'unité commerciale et à l'extérieur</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.6</span>Mettre en place la signalétique</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.7</span>Participer à l'agencement de la surface de vente</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.8</span>Aménager la vitrine et/ou le rayon</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.9</span>Mettre en scène l'offre et en optimiser la visibilité</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.10</span>Veiller au respect des règles d'hygiène et de sécurité</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.2.11</span>Valoriser l'offre sur les sites marchands et les réseaux sociaux</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- C4A — Développer la clientèle -->
+      <div class="bloc-section">
+        <div class="bloc-title b4a"><span class="bloc-badge">C4A</span>Développer la clientèle</div>
+        <table class="eval-table" data-bloc="4A.3">
+          <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+          <tbody>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.1</span>Proposer des actions commerciales génératrices de trafic dans l'unité commerciale</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.2</span>Sélectionner les gammes de produits à mettre en avant en lien avec la stratégie de l'unité commerciale</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.3</span>Participer à la planification et à l'organisation des actions de promotion des marchandises</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.4</span>Démarcher une nouvelle clientèle</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.5</span>Communiquer sur l'événement</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.6</span>Recourir aux sites marchands et aux réseaux sociaux</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.7</span>Inciter à l'achat par une action commerciale, le cas échéant interactive</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.8</span>Générer des contacts positifs/utiles</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4A.3.9</span>Participer à l'évaluation et à l'analyse des actions commerciales</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       OPTION B — C4B : PROSPECTION ET VALORISATION DE L'OFFRE
+       ====================================================== -->
+  <div class="bloc-4b">
+    <div class="group-section">
+      <div class="group-title g4b"><span class="g-num">4B</span>Prospection et Valorisation de l'Offre Commerciale (PVOC)</div>
+
+      <!-- 4B.1 — Rechercher et analyser les informations -->
+      <div class="bloc-section">
+        <div class="bloc-title b4b"><span class="bloc-badge">4B.1</span>Rechercher et analyser les informations à l'opération de prospection</div>
+        <table class="eval-table" data-bloc="4B.1">
+          <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+          <tbody>
+            <tr><td class="comp-text"><span class="comp-num">4B.1.1</span>Identifier au sein du SIC (système d'information commerciale), les informations internes utiles à l'opération de prospection, les extraire et les analyser</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.1.2</span>Collecter, traiter et analyser les informations externes</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.1.3</span>Mettre à jour le système d'information commercial</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4B.2 — Participer à la conception d'une opération -->
+      <div class="bloc-section">
+        <div class="bloc-title b4b"><span class="bloc-badge">4B.2</span>Participer à la conception d'une opération de prospection</div>
+        <table class="eval-table" data-bloc="4B.2">
+          <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+          <tbody>
+            <tr><td class="comp-text"><span class="comp-num">4B.2.1</span>Définir la cible en cohérence avec la stratégie de l'organisation et des moyens alloués</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.2.2</span>Fixer les objectifs quantitatifs et qualitatifs de l'opération en fonction des moyens alloués</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.2.3</span>Déterminer la durée de l'opération en fonction des moyens alloués</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.2.4</span>Déterminer la ou les techniques de prospection adaptées aux objectifs du projet et aux moyens alloués</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4B.3 — Mettre en œuvre une opération de prospection -->
+      <div class="bloc-section">
+        <div class="bloc-title b4b"><span class="bloc-badge">4B.3</span>Mettre en œuvre une opération de prospection</div>
+        <table class="eval-table" data-bloc="4B.3">
+          <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+          <tbody>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.1</span>Élaborer le plan de prospection et le plan de tournée</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.2</span>Construire et/ou mettre à jour le fichier prospects</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.3</span>Sélectionner et/ou concevoir des outils d'aide à la prospection et des supports de communication</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.4</span>Établir le contact avec le prospect dans des situations de prospection physique et/ou à distance</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.5</span>Identifier les besoins du prospect</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.6</span>Argumenter</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.7</span>Traiter les objections</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.8</span>Conclure</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.3.9</span>Prendre congé</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4B.4 — Suivre et évaluer -->
+      <div class="bloc-section">
+        <div class="bloc-title b4b"><span class="bloc-badge">4B.4</span>Suivre et évaluer l'action de prospection</div>
+        <table class="eval-table" data-bloc="4B.4">
+          <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+          <tbody>
+            <tr><td class="comp-text"><span class="comp-num">4B.4.1</span>Traiter et exploiter les contacts obtenus lors d'une opération de prospection</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.4.2</span>Mettre à jour le fichier prospect et le système d'information mercatique</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.4.3</span>Qualifier les contacts</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.4.4</span>Définir les actions à mener auprès des contacts</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.4.5</span>Mesurer et analyser les résultats de l'opération de prospection et les écarts par rapport aux objectifs</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.4.6</span>Déterminer les causes des écarts</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.4.7</span>Proposer des actions correctives</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+            <tr><td class="comp-text"><span class="comp-num">4B.4.8</span>Rendre compte de l'opération de prospection</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4B.5 — Valoriser les produits et/ou les services -->
+      <div class="bloc-section">
+        <div class="bloc-title b4b"><span class="bloc-badge">4B.5</span>Valoriser les produits et/ou les services</div>
+        <table class="eval-table" data-bloc="4B.5">
+          <thead><tr><th>Compétence</th><th class="th-level">NE</th><th class="th-level">MI</th><th class="th-level">MF</th><th class="th-level">MS</th><th class="th-level">TBM</th><th class="th-obs">Observations</th></tr></thead>
+          <tbody>
+            <tr><td class="comp-text"><span class="comp-num">4B.5.1</span>Mettre en valeur l'offre dans un salon, show-room, un espace de vente éphémère, chez le client, sur les sites marchands et sur les réseaux sociaux</td><td class="level-cell"><button class="lvl-btn ne" onclick="setLevel(this,'ne')">NE</button></td><td class="level-cell"><button class="lvl-btn mi" onclick="setLevel(this,'mi')">MI</button></td><td class="level-cell"><button class="lvl-btn mf" onclick="setLevel(this,'mf')">MF</button></td><td class="level-cell"><button class="lvl-btn ms" onclick="setLevel(this,'ms')">MS</button></td><td class="level-cell"><button class="lvl-btn tbm" onclick="setLevel(this,'tbm')">TBM</button></td><td><textarea class="obs-input" placeholder="Observations…" rows="1"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       ANALYSE GRAPHIQUE
+       ====================================================== -->
+  <div class="analyse-section">
+    <h2>📊 Analyse des compétences</h2>
+
+    <!-- Score global -->
+    <div class="global-score">
+      <div><div class="score-label">Score global</div><div class="score-val" id="score-global">—</div></div>
+      <div class="score-bar-wrap"><div class="score-bar" id="score-bar" style="width:0%"></div></div>
+      <div><div class="score-label">Compétences évaluées</div><div class="score-val" id="nb-evaluated">0 / 47</div></div>
+    </div>
+
+    <!-- Stats par niveau -->
+    <div class="stats-grid">
+      <div class="stat-card ne"><div class="stat-num" id="cnt-ne">0</div><div class="stat-label">NE</div></div>
+      <div class="stat-card mi"><div class="stat-num" id="cnt-mi">0</div><div class="stat-label">MI</div></div>
+      <div class="stat-card mf"><div class="stat-num" id="cnt-mf">0</div><div class="stat-label">MF</div></div>
+      <div class="stat-card ms"><div class="stat-num" id="cnt-ms">0</div><div class="stat-label">MS</div></div>
+      <div class="stat-card tbm"><div class="stat-num" id="cnt-tbm">0</div><div class="stat-label">TBM</div></div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="charts-grid">
+      <div class="chart-wrap">
+        <h3>Répartition globale</h3>
+        <canvas id="chartDoughnut" width="280" height="280"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <h3>Score par bloc de compétences</h3>
+        <canvas id="chartRadar" width="280" height="280"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+/* ===== OPTION A / B ===== */
+var currentOption = 'A';
+
+function selectOption(opt) {
+  currentOption = opt;
+  var wrap = document.getElementById('page-wrap');
+  var btnA = document.getElementById('btn-optA');
+  var btnB = document.getElementById('btn-optB');
+
+  wrap.classList.remove('show-4a', 'show-4b');
+  btnA.classList.remove('active', 'opta', 'optb');
+  btnB.classList.remove('active', 'opta', 'optb');
+
+  if (opt === 'A') {
+    wrap.classList.add('show-4a');
+    btnA.classList.add('active', 'opta');
+  } else {
+    wrap.classList.add('show-4b');
+    btnB.classList.add('active', 'optb');
+  }
+  updateStats();
+}
+
+/* Init option A */
+document.getElementById('btn-optA').classList.add('opta');
+
+/* ===== NIVEAUX ===== */
+var LEVELS = { ne: 0, mi: 1, mf: 2, ms: 3, tbm: 4 };
+var LEVEL_COLORS = {
+  ne: '#94a3b8', mi: '#ef4444', mf: '#f97316', ms: '#3b82f6', tbm: '#16a34a'
+};
+var LEVEL_LABELS = { ne: 'NE', mi: 'MI', mf: 'MF', ms: 'MS', tbm: 'TBM' };
+
+function setLevel(btn, level) {
+  var row = btn.closest('tr');
+  row.querySelectorAll('.lvl-btn').forEach(function(b) { b.classList.remove('sel'); });
+  btn.classList.add('sel');
+  updateStats();
+}
+
+function updateHeaders() {
+  var p = document.getElementById('prenom').value;
+  var n = document.getElementById('nom').value;
+  if (p || n) document.getElementById('header-title').textContent = 'Grille d\'évaluation — ' + [p, n].filter(Boolean).join(' ');
+}
+
+/* ===== STATS & CHARTS ===== */
+var doughnutChart = null;
+var radarChart = null;
+
+function getStats() {
+  var counts = { ne: 0, mi: 0, mf: 0, ms: 0, tbm: 0 };
+  var total = 0;
+  var evaluated = 0;
+  var scoreSum = 0;
+  var blocs = {};
+
+  document.querySelectorAll('.eval-table').forEach(function(t) {
+    // Exclure les tables des blocs masqués
+    var parentBloc4a = t.closest('.bloc-4a');
+    var parentBloc4b = t.closest('.bloc-4b');
+    if (parentBloc4a && currentOption !== 'A') return;
+    if (parentBloc4b && currentOption !== 'B') return;
+
+    var bloc = t.getAttribute('data-bloc');
+    blocs[bloc] = { sum: 0, count: 0 };
+    t.querySelectorAll('tbody tr').forEach(function(row) {
+      total++;
+      var sel = row.querySelector('.lvl-btn.sel');
+      if (sel) {
+        var lv = null;
+        ['ne','mi','mf','ms','tbm'].forEach(function(l) { if(sel.classList.contains(l)) lv = l; });
+        if (lv) {
+          counts[lv]++;
+          evaluated++;
+          var score = LEVELS[lv];
+          scoreSum += score;
+          blocs[bloc].sum += score;
+          blocs[bloc].count++;
+        }
+      }
+    });
+  });
+
+  var avgScore = evaluated > 0 ? (scoreSum / evaluated) : 0;
+  var pct = Math.round((avgScore / 4) * 100);
+  return { counts: counts, total: total, evaluated: evaluated, avgScore: avgScore, pct: pct, blocs: blocs };
+}
+
+function updateStats() {
+  var s = getStats();
+
+  // Counters
+  document.getElementById('cnt-ne').textContent = s.counts.ne;
+  document.getElementById('cnt-mi').textContent = s.counts.mi;
+  document.getElementById('cnt-mf').textContent = s.counts.mf;
+  document.getElementById('cnt-ms').textContent = s.counts.ms;
+  document.getElementById('cnt-tbm').textContent = s.counts.tbm;
+  document.getElementById('nb-evaluated').textContent = s.evaluated + ' / ' + s.total;
+
+  // Score
+  var scoreEl = document.getElementById('score-global');
+  if (s.evaluated > 0) {
+    var label = s.avgScore < 1 ? 'MI' : s.avgScore < 2 ? 'MF' : s.avgScore < 3 ? 'MS' : 'TBM';
+    scoreEl.textContent = s.avgScore.toFixed(1) + ' / 4 — ' + label;
+    document.getElementById('score-bar').style.width = s.pct + '%';
+  } else {
+    scoreEl.textContent = '—';
+    document.getElementById('score-bar').style.width = '0%';
+  }
+
+  drawDoughnut(s.counts);
+  drawRadar(s.blocs);
+}
+
+/* ===== DOUGHNUT ===== */
+function drawDoughnut(counts) {
+  var canvas = document.getElementById('chartDoughnut');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  var data = [
+    { label: 'NE', val: counts.ne, color: LEVEL_COLORS.ne },
+    { label: 'MI', val: counts.mi, color: LEVEL_COLORS.mi },
+    { label: 'MF', val: counts.mf, color: LEVEL_COLORS.mf },
+    { label: 'MS', val: counts.ms, color: LEVEL_COLORS.ms },
+    { label: 'TBM', val: counts.tbm, color: LEVEL_COLORS.tbm }
+  ];
+  var total = data.reduce(function(a, b) { return a + b.val; }, 0);
+
+  if (total === 0) {
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.arc(W/2, H/2, W*0.38, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(W/2, H/2, W*0.22, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 12px DM Sans, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Aucune', W/2, H/2 - 6);
+    ctx.fillText('évaluation', W/2, H/2 + 10);
+    return;
+  }
+
+  var cx = W/2, cy = H/2, ro = W*0.38, ri = W*0.22;
+  var angle = -Math.PI / 2;
+  var gap = 0.02;
+
+  data.forEach(function(d) {
+    if (d.val === 0) return;
+    var slice = (d.val / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(angle+gap) * ri, cy + Math.sin(angle+gap) * ri);
+    ctx.arc(cx, cy, ro, angle+gap, angle+slice-gap);
+    ctx.arc(cx, cy, ri, angle+slice-gap, angle+gap, true);
+    ctx.closePath();
+    ctx.fillStyle = d.color;
+    ctx.fill();
+    // Label
+    if (slice > 0.3) {
+      var mid = angle + slice/2;
+      var lx = cx + Math.cos(mid) * (ro*0.72);
+      var ly = cy + Math.sin(mid) * (ro*0.72);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px Syne, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(d.label, lx, ly - 6);
+      ctx.font = '10px DM Sans, sans-serif';
+      ctx.fillText(d.val, lx, ly + 7);
+    }
+    angle += slice;
+  });
+
+  // Centre
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(cx, cy, ri, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#1e293b';
+  ctx.font = 'bold 14px Syne, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(total, cx, cy - 8);
+  ctx.font = '10px DM Sans, sans-serif';
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText('éval.', cx, cy + 8);
+
+  // Légende
+  var lx = 10, ly = H - 70;
+  data.forEach(function(d, i) {
+    var col = i % 3;
+    var row = Math.floor(i / 3);
+    var x = lx + col * 80;
+    var y = ly + row * 18;
+    ctx.fillStyle = d.color;
+    ctx.beginPath();
+    ctx.arc(x+5, y+5, 5, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#475569';
+    ctx.font = '10px DM Sans, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(d.label + ' (' + d.val + ')', x+14, y+5);
+  });
+}
+
+function drawRadar(blocs) {
+  var canvas = document.getElementById('chartRadar');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  var BLOC_NAMES_BASE = {
+    '1.1':'Veille comm.','1.2':'Vente omni.','1.3':'Exéc. vente',
+    '2.1':'Suivi comm.','2.2':'Svcs associés','2.3':'Réclamations','2.4':'Satisfaction',
+    '3.1':'Info client','3.2':'Fidélisation','3.3':'Évaluation'
+  };
+  var BLOC_NAMES_A = { '4A.1':'Opérations','4A.2':'UC attractive','4A.3':'Dvpt clientèle' };
+  var BLOC_NAMES_B = { '4B.1':'Recherche info','4B.2':'Conception op.','4B.3':'Prospection','4B.4':'Suivi prosp.','4B.5':'Valorisation' };
+
+  var BLOC_NAMES = Object.assign({}, BLOC_NAMES_BASE, currentOption === 'A' ? BLOC_NAMES_A : BLOC_NAMES_B);
+
+  var BLOC_COLORS_BASE = {
+    '1.1':'#2563b0','1.2':'#2563b0','1.3':'#2563b0',
+    '2.1':'#22863a','2.2':'#22863a','2.3':'#22863a','2.4':'#22863a',
+    '3.1':'#9d1f4f','3.2':'#9d1f4f','3.3':'#9d1f4f'
+  };
+  var BLOC_COLORS_A = { '4A.1':'#ea580c','4A.2':'#ea580c','4A.3':'#ea580c' };
+  var BLOC_COLORS_B = { '4B.1':'#9333ea','4B.2':'#9333ea','4B.3':'#9333ea','4B.4':'#9333ea','4B.5':'#9333ea' };
+  var BLOC_COLORS = Object.assign({}, BLOC_COLORS_BASE, currentOption === 'A' ? BLOC_COLORS_A : BLOC_COLORS_B);
+
+  var RADAR_COLOR = currentOption === 'A' ? '#ea580c' : '#9333ea';
+  var RADAR_FILL  = currentOption === 'A' ? 'rgba(234,88,12,0.15)' : 'rgba(147,51,234,0.15)';
+
+  var keys = Object.keys(BLOC_NAMES);
+  var n = keys.length;
+  var cx = W/2, cy = H/2 + 8;
+  var maxR = Math.min(W, H) * 0.32;
+
+  for (var g = 1; g <= 4; g++) {
+    var r = (g/4) * maxR;
+    ctx.beginPath();
+    for (var i = 0; i <= n; i++) {
+      var angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+      var x = cx + Math.cos(angle) * r, y = cy + Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = '8px DM Sans,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(g, cx + 4, cy - r + 10);
+  }
+
+  keys.forEach(function(k, i) {
+    var angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(angle) * maxR, cy + Math.sin(angle) * maxR);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.stroke();
+  });
+
+  var vals = keys.map(function(k) {
+    var b = blocs[k];
+    if (!b || b.count === 0) return 0;
+    return b.sum / b.count;
+  });
+
+  if (vals.some(function(v) { return v > 0; })) {
+    ctx.beginPath();
+    keys.forEach(function(k, i) {
+      var angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+      var r = (vals[i] / 4) * maxR;
+      var x = cx + Math.cos(angle) * r, y = cy + Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = RADAR_FILL; ctx.fill();
+    ctx.strokeStyle = RADAR_COLOR; ctx.lineWidth = 2; ctx.stroke();
+
+    keys.forEach(function(k, i) {
+      var angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+      var r = (vals[i] / 4) * maxR;
+      var x = cx + Math.cos(angle) * r, y = cy + Math.sin(angle) * r;
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI*2);
+      ctx.fillStyle = BLOC_COLORS[k]; ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+    });
+  }
+
+  keys.forEach(function(k, i) {
+    var angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+    var lx = cx + Math.cos(angle) * (maxR + 22);
+    var ly = cy + Math.sin(angle) * (maxR + 16);
+    ctx.fillStyle = '#334155'; ctx.font = 'bold 8px Syne,sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(BLOC_NAMES[k], lx, ly);
+  });
+}
+
+/* ===== EXPORT PDF ===== */
+function exportPDF() {
+  var p = document.getElementById('prenom').value;
+  var n = document.getElementById('nom').value;
+  var name = [p, n].filter(Boolean).join('_') || 'evaluation';
+  document.title = 'Grille_MCV_' + name;
+  window.print();
+  setTimeout(function() { document.title = 'Grille d\'Évaluation – Bac Pro MCV'; }, 1000);
+}
+
+/* Init */
+updateStats();
+</script>
+</body>
+</html>
